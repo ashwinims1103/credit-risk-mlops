@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+venv/
+*.env
+
+# Jupyter
+.ipynb_checkpoints
+
+# Virtualenv
+.env
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Pytest cache
+.pytest_cache/
+
+# pip
+pip-wheel-metadata/
+
+# local data
+data/
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
