@@ -1,0 +1,22 @@
+{
+  "engineered_features": [
+    "DAYS_EMPLOYED_ANOM",
+    "AGE_YEARS",
+    "EMPLOYED_YEARS",
+    "CREDIT_INCOME_RATIO",
+    "ANNUITY_INCOME_RATIO",
+    "INCOME_PER_PERSON"
+  ],
+  "engineered_feature_indices": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+  ],
+  "overall_shap_contribution_pct": 5.83,
+  "default_shap_contribution_pct": 5.14,
+  "pct_defaults_with_eng_in_top5": 7.79,
+  "n_defaults_in_sample": 77
+}

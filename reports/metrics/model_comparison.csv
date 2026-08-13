@@ -1,0 +1,9 @@
+model,roc_auc,pr_auc,accuracy,precision,recall,f1
+lightgbm_balanced,0.7593,0.251,0.7204,0.1742,0.6586,0.2755
+lightgbm,0.7576,0.2495,0.9196,0.565,0.0201,0.0389
+logistic_regression,0.7489,0.2311,0.9195,0.5667,0.0137,0.0267
+logistic_regression_balanced,0.7486,0.2283,0.6905,0.1614,0.6753,0.2605
+xgboost,0.744,0.228,0.9185,0.4528,0.0435,0.0794
+xgboost_balanced,0.7373,0.2289,0.7616,0.1817,0.5575,0.2741
+random_forest,0.7358,0.2209,0.9193,1.0,0.0002,0.0004
+random_forest_balanced,0.7259,0.2055,0.8152,0.2009,0.433,0.2745

@@ -1,0 +1,16 @@
+{
+  "model": "random_forest_balanced",
+  "roc_auc": 0.7259,
+  "pr_auc": 0.2055,
+  "accuracy": 0.8152,
+  "precision": 0.2009,
+  "recall": 0.433,
+  "f1": 0.2745,
+  "confusion_matrix": {
+    "tn": 47988,
+    "fp": 8550,
+    "fn": 2815,
+    "tp": 2150
+  },
+  "training_time_s": 50.24
+}

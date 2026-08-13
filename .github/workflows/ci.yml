@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements-docker.txt pytest shap
+
+      - name: Run unit tests (no model artifacts required)
+        run: pytest tests/ -q --tb=short -m "not integration"
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify model artifacts are committed
+        run: |
+          echo "Checking required inference artifacts..."
+          test -f data/processed/splits/preprocessor.joblib || { echo "::error::preprocessor.joblib missing — commit it to the repo"; exit 1; }
+          test -f models/tuned/lightgbm_balanced_tuned.joblib || { echo "::error::lightgbm_balanced_tuned.joblib missing — commit it to the repo"; exit 1; }
+          echo "All artifacts present."
+
+      - name: Build Docker image
+        run: docker build -t credit-risk-api .
+
+      - name: Start container
+        run: |
+          docker run -d -p 8000:8000 --name credit-risk credit-risk-api
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8000/health > /dev/null 2>&1; then
+              echo "Container healthy after ${i}s"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Test GET /health
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/health)
+          echo "GET /health → $STATUS"
+          [ "$STATUS" = "200" ]
+
+      - name: Test GET /
+        run: |
+          BODY=$(curl -s http://localhost:8000/)
+          echo "$BODY"
+          echo "$BODY" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['model_features']==236"
+
+      - name: Test POST /predict
+        run: |
+          BODY=$(curl -s -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d @api/examples/sample_request.json)
+          echo "$BODY"
+          echo "$BODY" | python3 -c "
+          import sys, json
+          d = json.load(sys.stdin)
+          assert 'prediction' in d
+          assert 0.0 <= d['risk_probability'] <= 1.0
+          assert d['risk_level'] in ('LOW','MEDIUM','HIGH')
+          print('Docker smoke test PASSED')
+          "
+
+      - name: Cleanup
+        if: always()
+        run: docker stop credit-risk && docker rm credit-risk || true

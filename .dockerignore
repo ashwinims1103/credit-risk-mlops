@@ -1,0 +1,41 @@
+# --- build/dev artifacts ---
+.venv/
+.venv-1/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+
+# --- data (large raw files not needed for inference) ---
+data/raw/
+data/interim/
+data/processed/splits/X_train.csv
+data/processed/splits/X_test.csv
+data/processed/splits/y_train.csv
+data/processed/splits/y_test.csv
+
+# --- notebooks / docs / scripts (not needed at runtime) ---
+notebooks/
+docs/
+scripts/
+reports/
+monitoring/
+
+# --- dev-only models ---
+models/baseline/
+
+# --- MLflow local store ---
+mlruns/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# --- Docker itself ---
+Dockerfile
+docker-compose.yml
+.dockerignore

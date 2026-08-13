@@ -1,0 +1,88 @@
+{
+  "default_probability": 0.8007,
+  "risk_label": "High Risk",
+  "top_risk_factors": [
+    {
+      "feature": "EXT_SOURCE_3",
+      "shap_contribution": 1.2547
+    },
+    {
+      "feature": "EXT_SOURCE_2",
+      "shap_contribution": 0.7571
+    },
+    {
+      "feature": "AMT_GOODS_PRICE",
+      "shap_contribution": 0.1024
+    },
+    {
+      "feature": "EXT_SOURCE_1",
+      "shap_contribution": 0.0349
+    },
+    {
+      "feature": "DEF_30_CNT_SOCIAL_CIRCLE",
+      "shap_contribution": 0.0339
+    },
+    {
+      "feature": "FLAG_OWN_CAR_N",
+      "shap_contribution": 0.0313
+    },
+    {
+      "feature": "NAME_EDUCATION_TYPE_Higher education",
+      "shap_contribution": 0.0287
+    },
+    {
+      "feature": "AMT_REQ_CREDIT_BUREAU_YEAR",
+      "shap_contribution": 0.0243
+    },
+    {
+      "feature": "FLAG_DOCUMENT_3",
+      "shap_contribution": 0.0204
+    },
+    {
+      "feature": "FLAG_OWN_CAR_Y",
+      "shap_contribution": 0.0158
+    }
+  ],
+  "top_protective_factors": [
+    {
+      "feature": "AMT_CREDIT",
+      "shap_contribution": -0.0834
+    },
+    {
+      "feature": "AMT_ANNUITY",
+      "shap_contribution": -0.0693
+    },
+    {
+      "feature": "CODE_GENDER_F",
+      "shap_contribution": -0.0612
+    },
+    {
+      "feature": "AMT_REQ_CREDIT_BUREAU_QRT",
+      "shap_contribution": -0.0577
+    },
+    {
+      "feature": "DAYS_BIRTH",
+      "shap_contribution": -0.0522
+    },
+    {
+      "feature": "DAYS_EMPLOYED",
+      "shap_contribution": -0.0419
+    },
+    {
+      "feature": "AGE_YEARS",
+      "shap_contribution": -0.0365
+    },
+    {
+      "feature": "CODE_GENDER_M",
+      "shap_contribution": -0.0335
+    },
+    {
+      "feature": "NAME_FAMILY_STATUS_Married",
+      "shap_contribution": -0.0227
+    },
+    {
+      "feature": "NAME_INCOME_TYPE_Working",
+      "shap_contribution": -0.0204
+    }
+  ]
+}

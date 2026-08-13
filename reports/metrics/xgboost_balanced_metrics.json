@@ -1,0 +1,16 @@
+{
+  "model": "xgboost_balanced",
+  "roc_auc": 0.7373,
+  "pr_auc": 0.2289,
+  "accuracy": 0.7616,
+  "precision": 0.1817,
+  "recall": 0.5575,
+  "f1": 0.2741,
+  "confusion_matrix": {
+    "tn": 44071,
+    "fp": 12467,
+    "fn": 2197,
+    "tp": 2768
+  },
+  "training_time_s": 17.08
+}

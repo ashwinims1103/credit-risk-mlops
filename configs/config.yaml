@@ -1,0 +1,24 @@
+random_state: 42
+test_size: 0.2
+target_column: TARGET
+missing_threshold: 0.65
+
+data:
+  raw_train: data/raw/application_train.csv
+  splits_dir: data/processed/splits/
+
+models:
+  baseline_dir: models/baseline/
+  tuned_dir: models/tuned/
+
+reports:
+  metrics_dir: reports/metrics/
+  figures_dir: reports/figures/
+
+mlflow:
+  tracking_uri: mlruns
+  experiment_name: credit-risk
+
+risk_thresholds:
+  low: 0.30
+  high: 0.60

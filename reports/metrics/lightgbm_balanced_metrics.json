@@ -1,0 +1,16 @@
+{
+  "model": "lightgbm_balanced",
+  "roc_auc": 0.7593,
+  "pr_auc": 0.251,
+  "accuracy": 0.7204,
+  "precision": 0.1742,
+  "recall": 0.6586,
+  "f1": 0.2755,
+  "confusion_matrix": {
+    "tn": 41036,
+    "fp": 15502,
+    "fn": 1695,
+    "tp": 3270
+  },
+  "training_time_s": 11.45
+}

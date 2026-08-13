@@ -27,12 +27,33 @@ venv/
 # pip
 pip-wheel-metadata/
 
-# local data
-data/
+# local data (exclude everything then whitelist CI artifacts)
+data/*
+!data/raw/
+data/raw/*
 !data/raw/.gitkeep
+!data/interim/
+data/interim/*
 !data/interim/.gitkeep
+!data/processed/
+data/processed/*
 !data/processed/.gitkeep
+!data/processed/splits/
+data/processed/splits/*
+!data/processed/splits/.gitkeep
+!data/processed/splits/preprocessor.joblib
+
+# Serialised model artifacts
+*.joblib
+!data/processed/splits/preprocessor.joblib
+models/baseline/
+models/tuned/*
+!models/tuned/.gitkeep
+!models/tuned/lightgbm_balanced_tuned.joblib
 
 # IDEs
 .vscode/
 .idea/
+
+# MLflow local tracking store
+mlruns/
